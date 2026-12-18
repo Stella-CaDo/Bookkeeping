@@ -53,7 +53,7 @@ void main() {
       await pumpApp(tester, surfaceSize: const Size(375, 667));
       await _pumpFrames(tester, steps: 60);
 
-      expect(find.text('CAPSULE 账本'), findsOneWidget);
+      expect(find.text('余粒'), findsOneWidget);
       expect(find.text('还能花'), findsOneWidget);
       expect(find.text('1,500'), findsOneWidget);
       expect(find.textContaining('20'), findsWidgets);
@@ -338,7 +338,7 @@ void main() {
       await pumpApp(tester, surfaceSize: const Size(1280, 900));
       await _pumpFrames(tester, steps: 60);
 
-      expect(find.text('CAPSULE 账本'), findsOneWidget);
+      expect(find.text('余粒'), findsOneWidget);
       expect(find.text('1,500'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

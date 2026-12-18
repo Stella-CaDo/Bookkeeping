@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:capsule_ledger/app/main_navigation_shell.dart';
+import 'package:capsule_ledger/app/startup/startup.dart';
 import 'package:capsule_ledger/theme_engine/theme_loader.dart';
 import 'package:capsule_ledger/theme_engine/theme_manifest.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,21 +23,25 @@ class _CapsuleScrollBehavior extends MaterialScrollBehavior {
 /// Root Flutter widget wiring Riverpod's active [ThemeManifest] to [MaterialApp].
 class CapsuleLedgerApp extends ConsumerWidget {
   /// Creates a [CapsuleLedgerApp].
-  const CapsuleLedgerApp({super.key});
+  const CapsuleLedgerApp({super.key, this.showStartup = false});
+
+  final bool showStartup;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeManifest manifest = ref.watch(activeThemeProvider);
 
     return MaterialApp(
-      title: 'CAPSULE 账本',
+      title: '余粒',
       debugShowCheckedModeBanner: false,
       scrollBehavior: const _CapsuleScrollBehavior(),
       theme: _buildMaterialTheme(manifest),
       builder: (BuildContext context, Widget? child) {
         return _ResponsivePhoneViewport(
           manifest: manifest,
-          child: child ?? const SizedBox.shrink(),
+          child: showStartup && child != null
+              ? StartupReveal(theme: manifest, child: child)
+              : child ?? const SizedBox.shrink(),
         );
       },
       home: const MainNavigationShell(),

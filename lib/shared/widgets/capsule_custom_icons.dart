@@ -4,7 +4,7 @@ import 'package:capsule_ledger/theme_engine/theme_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Hardware silkscreen wordmark rendered at the top-left of the Machine stage:
-/// tracked geometric `CAPSULE` + subtle accent hardware LED pip + refined `账本`.
+/// the 余粒 name with a small accent LED.
 class CapsuleBrandWordmark extends StatelessWidget {
   const CapsuleBrandWordmark({
     super.key,
@@ -47,33 +47,14 @@ class CapsuleBrandWordmark extends StatelessWidget {
           ),
         ),
         Flexible(
-          child: Text.rich(
-            TextSpan(
-              children: <InlineSpan>[
-                TextSpan(
-                  text: 'CAPSULE ',
-                  style: TextStyle(
-                    fontFamily: 'SpaceGrotesk',
-                    fontSize: compact ? 15.2 : 17.0,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: compact ? 0.75 : 1.1,
-                    height: 1.0,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                TextSpan(
-                  text: '账本',
-                  style: TextStyle(
-                    fontSize: compact ? 13.5 : 14.8,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.3,
-                    height: 1.05,
-                    color: palette.textSecondary.withValues(
-                      alpha: isDark ? 0.92 : 0.88,
-                    ),
-                  ),
-                ),
-              ],
+          child: Text(
+            '余粒',
+            style: TextStyle(
+              fontSize: compact ? 15.2 : 17.0,
+              fontWeight: FontWeight.w700,
+              letterSpacing: compact ? 0.75 : 1.1,
+              height: 1.05,
+              color: palette.textPrimary,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

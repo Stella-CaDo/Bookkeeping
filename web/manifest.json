@@ -1,11 +1,11 @@
 {
-    "name": "capsule_ledger",
-    "short_name": "capsule_ledger",
+    "name": "余粒",
+    "short_name": "余粒",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "余粒，用胶囊记录开销，管理每月预算。",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

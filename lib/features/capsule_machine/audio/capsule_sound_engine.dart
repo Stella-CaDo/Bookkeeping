@@ -4,6 +4,9 @@ import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:capsule_ledger/data/storage/ledger_storage.dart';
+import 'package:capsule_ledger/features/capsule_machine/audio/wav_source.dart'
+    if (dart.library.io) 'package:capsule_ledger/features/capsule_machine/audio/wav_source_io.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Persisted Riverpod controller managing whether physical capsule & mechanical
@@ -107,7 +110,7 @@ abstract class CapsuleAudioBackend {
   Future<void> dispose();
 }
 
-/// Default `audioplayers` polyphonic pool backend using `BytesSource` and
+/// Default `audioplayers` polyphonic pool backend using platform WAV sources and
 /// `mixWithOthers` audio focus so capsule sounds never interrupt music.
 class AudioPlayersCapsuleBackend implements CapsuleAudioBackend {
   /// Creates an [AudioPlayersCapsuleBackend] with [poolSize] reusable slots.
@@ -117,6 +120,8 @@ class AudioPlayersCapsuleBackend implements CapsuleAudioBackend {
   final int poolSize;
 
   final List<AudioPlayer> _players = <AudioPlayer>[];
+  final WavSources _sources = WavSources();
+  final Set<AudioPlayer> _loading = <AudioPlayer>{};
   int _cursor = 0;
   Future<void>? _initFuture;
   bool _disposed = false;
@@ -148,8 +153,8 @@ class AudioPlayersCapsuleBackend implements CapsuleAudioBackend {
         }
         _players.add(player);
       }
-    } catch (_) {
-      // Safely degrade in headless / test environments lacking platform audio.
+    } catch (error) {
+      debugPrint('Capsule audio initialization failed: $error');
     }
   }
 
@@ -165,16 +170,30 @@ class AudioPlayersCapsuleBackend implements CapsuleAudioBackend {
     if (_players.isEmpty || _disposed) {
       return;
     }
-    final AudioPlayer player = _players[_cursor % _players.length];
+    if (_loading.length == _players.length) return;
+    while (_loading.contains(_players[_cursor])) {
+      _cursor = (_cursor + 1) % _players.length;
+    }
+    final AudioPlayer player = _players[_cursor];
     _cursor = (_cursor + 1) % _players.length;
+    _loading.add(player);
     try {
+      final Source source = await _sources.resolve(wavBytes);
+      if (_disposed) return;
+      // Android SoundPool has no completion event. Reset before replaying.
+      if (source is DeviceFileSource && player.state == PlayerState.playing) {
+        await player.stop();
+      }
+      if (_disposed) return;
       await player.play(
-        BytesSource(wavBytes, mimeType: 'audio/wav'),
+        source,
         volume: volume.clamp(0.0, 1.0),
         mode: PlayerMode.lowLatency,
       );
-    } catch (_) {
-      // Never propagate transient platform audio errors into the physics loop.
+    } catch (error) {
+      debugPrint('Capsule audio playback failed: $error');
+    } finally {
+      _loading.remove(player);
     }
   }
 

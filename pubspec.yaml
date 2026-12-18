@@ -1,7 +1,7 @@
 name: capsule_ledger
-description: "CAPSULE 账本 — 分体式果冻胶囊物理记账 App (Flutter 跨平台)"
+description: "余粒 — 分体式果冻胶囊物理记账 App (Flutter 跨平台)"
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -26,6 +26,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/audio/bite-0.wav
+    - assets/audio/bite-1.wav
+    - assets/audio/bite-2.wav
     - assets/fonts/LICENSE.txt
     - assets/fonts/OFL.txt
     - assets/themes/capsule_light/

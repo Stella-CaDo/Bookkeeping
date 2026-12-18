@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 void main() {
   runApp(
     const ProviderScope(
-      child: CapsuleLedgerApp(),
+      child: CapsuleLedgerApp(showStartup: true),
     ),
   );
 }
