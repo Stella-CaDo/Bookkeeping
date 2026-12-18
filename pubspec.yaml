@@ -1,0 +1,59 @@
+name: capsule_ledger
+description: "CAPSULE 账本 — 分体式果冻胶囊物理记账 App (Flutter 跨平台)"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  flutter_riverpod: ^2.6.1
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  forge2d: ^0.13.1
+  sensors_plus: ^6.1.0
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/LICENSE.txt
+    - assets/fonts/OFL.txt
+    - assets/themes/capsule_light/
+    - assets/themes/capsule_dark/
+    - assets/themes/capsule_silver/
+    - assets/themes/capsule_silver_dark/
+    - assets/themes/capsule_crystal/
+    - assets/themes/capsule_crystal_dark/
+  fonts:
+    - family: HarmonyOSSansSC
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Regular.ttf
+          weight: 400
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Medium.ttf
+          weight: 600
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Bold.ttf
+          weight: 700
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Bold.ttf
+          weight: 800
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Bold.ttf
+          weight: 900
+    - family: SpaceGrotesk
+      fonts:
+        - asset: assets/fonts/SpaceGrotesk-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/SpaceGrotesk-Bold.ttf
+          weight: 800
+        - asset: assets/fonts/SpaceGrotesk-Bold.ttf
+          weight: 900

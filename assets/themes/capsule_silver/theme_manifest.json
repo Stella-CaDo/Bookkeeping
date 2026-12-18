@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "capsule_silver",
+  "name": "精密银色",
+  "brightness": "light",
+  "mediumType": "discrete_capsule",
+  "referenceCanvas": {
+    "width": 390,
+    "height": 844
+  },
+  "palette": {
+    "background": "#D0D2D6",
+    "surface": "#E7E8EA",
+    "surfaceElevated": "#D6D7DB",
+    "housingPrimary": "#CACBD0",
+    "housingMetallic": "#989BA3",
+    "textPrimary": "#0C0D10",
+    "textSecondary": "#414349",
+    "overspendRed": "#C72219",
+    "overspendBg": "#FCE6E4",
+    "accentBlue": "#E74208",
+    "successGreen": "#117655",
+    "acrylicTint": "#36E6EAF1",
+    "acrylicHighlight": "#EFFFFFFF",
+    "capsuleColors": {
+      "mint": "#64CC9D",
+      "peach": "#F48665",
+      "sky": "#51A6E7",
+      "sage": "#F2BB40",
+      "rose": "#F9719C",
+      "lavender": "#A976EC"
+    },
+    "finish": "silver"
+  },
+  "layout": {
+    "visibleTubeCount": 6,
+    "tubeWidth": 54,
+    "tubeHeight": 296,
+    "tubeGap": 6,
+    "knobDiameter": 42,
+    "trayHeight": 76,
+    "headerHeight": 78,
+    "dispenseNozzleOffsetY": 292
+  },
+  "physics": {
+    "gravityY": 18,
+    "capsuleRadius": 11.5,
+    "capsuleRestitution": 0.28,
+    "capsuleFriction": 0.35,
+    "maxVisualCapsulesPerTube": 16,
+    "maxActiveEscrowDropCapsules": 16,
+    "sleepVelocityThreshold": 0.08,
+    "sleepDelayMs": 500,
+    "gyroGravityScale": 6.5
+  },
+  "layers": {
+    "l1MachineBack": "layers/l1_machine_back.png",
+    "l1TubeBack": "layers/l1_tube_back.png",
+    "l1TrayBack": "layers/l1_tray_back.png",
+    "l2EscrowBlock": "layers/l2_escrow_block.png",
+    "l2OverspendTag": "layers/l2_overspend_tag.png",
+    "l3TubeFrontGlass": "layers/l3_tube_front_glass.png",
+    "l3ScaleTicks": "layers/l3_scale_ticks.png",
+    "l3TrayFrontGlass": "layers/l3_tray_front_glass.png",
+    "knobDial": "layers/knob_dial.png",
+    "capsuleSprites": {
+      "mint": [
+        "sprites/capsule_mint_01.png",
+        "sprites/capsule_mint_02.png",
+        "sprites/capsule_mint_03.png"
+      ],
+      "peach": [
+        "sprites/capsule_peach_01.png",
+        "sprites/capsule_peach_02.png",
+        "sprites/capsule_peach_03.png"
+      ],
+      "sky": [
+        "sprites/capsule_sky_01.png",
+        "sprites/capsule_sky_02.png",
+        "sprites/capsule_sky_03.png"
+      ],
+      "sage": [
+        "sprites/capsule_sage_01.png",
+        "sprites/capsule_sage_02.png",
+        "sprites/capsule_sage_03.png"
+      ],
+      "rose": [
+        "sprites/capsule_rose_01.png",
+        "sprites/capsule_rose_02.png",
+        "sprites/capsule_rose_03.png"
+      ],
+      "lavender": [
+        "sprites/capsule_lavender_01.png",
+        "sprites/capsule_lavender_02.png",
+        "sprites/capsule_lavender_03.png"
+      ]
+    }
+  },
+  "audio": {
+    "knobClick": "audio/knob_click.wav",
+    "capsuleDrop": "audio/capsule_drop.wav",
+    "capsuleCollide": "audio/capsule_collide.wav",
+    "capsuleUndo": "audio/capsule_undo.wav",
+    "trayCommit": "audio/tray_commit.wav",
+    "escrowUnseal": "audio/escrow_unseal.wav",
+    "receiptSlide": "audio/receipt_slide.wav"
+  }
+}
